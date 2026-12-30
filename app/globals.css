@@ -2961,58 +2961,178 @@ a.footer-contact-item:hover {
 }
 
 .preview-lag {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
-  align-items: start;
+  align-items: center;
   gap: clamp(36px, 7vw, 90px);
+  overflow: hidden;
+  isolation: isolate;
   padding-inline: max(32px, calc((100% - 1160px) / 2));
-  background: var(--preview-purple-deep);
+  background:
+    radial-gradient(ellipse at 84% 42%, rgb(118 84 173 / 33%), transparent 38%),
+    var(--preview-purple-deep);
   color: var(--preview-paper);
+}
+
+.preview-lag::before,
+.preview-lag::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(255 209 90 / 10%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.preview-lag::before {
+  top: -210px;
+  right: -140px;
+  width: 520px;
+  aspect-ratio: 1;
+  animation: lag-orbit 34s linear infinite;
+}
+
+.preview-lag::after {
+  top: -145px;
+  right: -75px;
+  width: 390px;
+  aspect-ratio: 1;
+  border-style: dashed;
+  border-color: rgb(246 154 80 / 14%);
+  animation: lag-orbit 26s linear infinite reverse;
+}
+
+.preview-lag-heading {
+  position: relative;
+  z-index: 1;
 }
 
 .preview-lag h2 {
   color: var(--preview-gold);
 }
 
-.preview-lag-heading > p:last-child {
+.preview-lag-heading > p:last-of-type {
   max-width: 340px;
   margin: 0;
   color: #e5d8ed;
   font-size: 14px;
 }
 
+.preview-lag-count {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 27px;
+  color: #e5d8ed;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.preview-lag-count span:first-child {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgb(255 209 90 / 42%);
+  border-radius: 50%;
+  color: var(--preview-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+}
+
 .preview-limits {
   display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.preview-limits li {
-  display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 14px;
-  padding: 17px 0;
-  border-top: 1px solid rgb(255 255 255 / 16%);
 }
 
-.preview-limits li:first-child {
-  padding-top: 0;
-  border-top: 0;
+.preview-limit-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 225px;
+  padding: 22px;
+  border: 1px solid rgb(255 209 90 / 20%);
+  border-top: 3px solid var(--preview-orange);
+  background: var(--preview-paper);
+  box-shadow: 0 10px 24px rgb(9 3 21 / 13%);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
 }
 
-.preview-limits li > span {
-  color: var(--preview-orange);
+.preview-limit-card::after {
+  position: absolute;
+  z-index: -1;
+  top: -38px;
+  right: -36px;
+  width: 108px;
+  aspect-ratio: 1;
+  border: 1px solid rgb(118 84 173 / 15%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(243 239 249 / 82%), transparent 70%);
+  content: "";
+  transition: transform 280ms ease;
+}
+
+.preview-limit-card:nth-child(2) {
+  border-top-color: var(--preview-gold);
+}
+
+.preview-limit-card:nth-child(3) {
+  border-top-color: #7654ad;
+}
+
+.preview-limit-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(255 209 90 / 55%);
+  box-shadow: 0 20px 38px rgb(9 3 21 / 22%);
+}
+
+.preview-limit-card:hover::after {
+  transform: scale(1.25);
+}
+
+.preview-limit-index {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  margin-bottom: 17px;
+  border: 1px solid #e4d9ed;
+  border-radius: 50%;
+  background: #fff;
+  color: #a75920;
   font-size: 10px;
   font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
-.preview-limits p {
+.preview-limit-card h3 {
+  margin: 0 0 9px;
+  color: var(--preview-purple);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.preview-limit-card p {
   margin: 0;
-  color: #f0e9f4;
+  color: var(--preview-muted);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.7;
+}
+
+@keyframes lag-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .preview-why {
@@ -3262,6 +3382,15 @@ a.footer-contact-item:hover {
   .preview-lag {
     gap: 30px;
     padding: 65px 20px;
+  }
+
+  .preview-limits {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-limit-card {
+    min-height: 0;
+    padding: 22px;
   }
 
   .preview-reasons {

@@ -41,10 +41,26 @@ const principles = [
 ];
 
 const limitations = [
-  "Our Advisory Service does not Guarantee nor Promise any Returns. Investments carry substantial Risk and the Invested Capital may be lost. This is the only outcome we assume at the time of giving an Advice; Returns are just a by-product of the Research that We do.",
-  "We don’t provide Quick-Rich ideas; for us it is hard to believe, whether such ideas even exist.",
-  "We don’t provide any Advice on Futures & Options (F&O); simply because, it’s not the cup-of-tea for Retail Investors. Majority of our Clients are Retail Investors, for whom F&O may be the fastest way to lose their hard-earned wealth.",
-  "We are not available 24X7 to respond the Queries as our Advisory is run by Humans, not by Bots or AI Agents. Our Team works with full devotion to provide one-to-one service to each Client; hence, the response time may be higher.",
+  {
+    title: "No return guarantees",
+    description:
+      "Our Advisory Service does not Guarantee nor Promise any Returns. Investments carry substantial Risk and the Invested Capital may be lost. This is the only outcome we assume at the time of giving an Advice; Returns are just a by-product of the Research that We do.",
+  },
+  {
+    title: "No get-rich-quick ideas",
+    description:
+      "We don’t provide Quick-Rich ideas; for us it is hard to believe, whether such ideas even exist.",
+  },
+  {
+    title: "No F&O recommendations",
+    description:
+      "We don’t provide any Advice on Futures & Options (F&O); simply because, it’s not the cup-of-tea for Retail Investors. Majority of our Clients are Retail Investors, for whom F&O may be the fastest way to lose their hard-earned wealth.",
+  },
+  {
+    title: "Human, one-to-one service",
+    description:
+      "We are not available 24X7 to respond the Queries as our Advisory is run by Humans, not by Bots or AI Agents. Our Team works with full devotion to provide one-to-one service to each Client; hence, the response time may be higher.",
+  },
 ];
 
 const reasons = [
@@ -180,15 +196,27 @@ export default function HomepageContent() {
           <p className="preview-kicker">A transparent relationship starts with honesty</p>
           <h2 id="lag-title">Where We Lag?</h2>
           <p>We want you to know what our service does—and does not—offer.</p>
+          <div className="preview-lag-count">
+            <span>04</span>
+            <span>Clear service boundaries</span>
+          </div>
         </div>
-        <ul className="preview-limits">
+        <ScrollRevealGroup className="preview-limits">
           {limitations.map((limitation, index) => (
-            <li key={limitation}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <p>{limitation}</p>
-            </li>
+            <article
+              className="preview-limit-card"
+              data-reveal
+              key={limitation.title}
+              style={{ "--reveal-delay": `${index * 75}ms` } as CSSProperties}
+            >
+              <span aria-hidden="true" className="preview-limit-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{limitation.title}</h3>
+              <p>{limitation.description}</p>
+            </article>
           ))}
-        </ul>
+        </ScrollRevealGroup>
       </section>
 
       <section aria-labelledby="why-us-title" className="preview-why preview-section" id="why-us">
