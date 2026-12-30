@@ -951,7 +951,7 @@ h2,
 }
 
 .fee-grid-single {
-  grid-template-columns: minmax(0, 620px);
+  grid-template-columns: minmax(0, 920px);
   justify-content: center;
 }
 
@@ -976,6 +976,173 @@ h2,
   border-color: var(--purple);
   background: var(--purple);
   color: var(--paper);
+}
+
+.fee-card-feature {
+  display: grid;
+  min-height: 0;
+  align-items: center;
+  grid-template-areas:
+    "copy visual"
+    "benefits benefits";
+  grid-template-columns: minmax(0, 1.05fr) minmax(250px, 0.95fr);
+  gap: 30px 42px;
+  padding: 38px;
+}
+
+.fee-card-copy {
+  grid-area: copy;
+  max-width: 430px;
+}
+
+.fee-card-copy .card-kicker {
+  margin-bottom: 12px;
+}
+
+.fee-card-copy h3 {
+  margin-bottom: 15px;
+  font-size: clamp(22px, 2.4vw, 29px);
+  line-height: 1.2;
+}
+
+.fee-card-copy > p:not(.card-kicker) {
+  max-width: 370px;
+  margin-bottom: 24px;
+  color: #e2d5e6;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.fee-rate-display {
+  position: relative;
+  display: grid;
+  min-height: 250px;
+  overflow: hidden;
+  isolation: isolate;
+  grid-area: visual;
+  place-items: center;
+  border: 1px solid rgb(255 209 90 / 27%);
+  background:
+    radial-gradient(circle at 50% 48%, rgb(118 84 173 / 45%), transparent 57%),
+    rgb(32 9 64 / 35%);
+}
+
+.fee-rate-orbit {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 209 90 / 22%);
+  border-radius: 50%;
+}
+
+.fee-rate-orbit::after {
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px rgb(255 209 90 / 80%);
+  content: "";
+}
+
+.fee-rate-orbit-outer {
+  width: 220px;
+  border-top-color: var(--gold);
+  animation: fee-orbit 28s linear infinite;
+}
+
+.fee-rate-orbit-inner {
+  width: 158px;
+  border-bottom-color: var(--orange);
+  animation: fee-orbit 20s linear infinite reverse;
+}
+
+.fee-rate-copy {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+}
+
+.fee-rate-value {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(66px, 7vw, 82px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.fee-rate-period {
+  margin-top: 7px;
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fee-rate-stamp {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  left: 15px;
+  color: #e2d5e6;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fee-card-benefits {
+  display: grid;
+  grid-area: benefits;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 17px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  list-style: none;
+}
+
+.fee-card-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 16px;
+  color: #f0e9f4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fee-card-benefits li:first-child {
+  padding-left: 0;
+}
+
+.fee-card-benefits li + li {
+  border-left: 1px solid rgb(255 255 255 / 18%);
+}
+
+.fee-card-benefits li::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  content: "";
+}
+
+.fee-card-feature:hover .fee-rate-orbit-outer {
+  animation-duration: 12s;
+}
+
+.fee-card-feature:hover .fee-rate-orbit-inner {
+  animation-duration: 9s;
+}
+
+@keyframes fee-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .fee-card-secondary {
@@ -1880,6 +2047,40 @@ a.footer-contact-item:hover {
   .fee-card {
     min-height: 0;
     padding: 26px;
+  }
+
+  .fee-card-feature {
+    grid-template-areas:
+      "copy"
+      "visual"
+      "benefits";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    padding: 24px;
+  }
+
+  .fee-card-copy {
+    max-width: none;
+  }
+
+  .fee-rate-display {
+    min-height: 210px;
+  }
+
+  .fee-card-benefits {
+    grid-template-columns: 1fr;
+    padding-top: 6px;
+  }
+
+  .fee-card-benefits li,
+  .fee-card-benefits li:first-child {
+    min-height: 42px;
+    padding-inline: 0;
+  }
+
+  .fee-card-benefits li + li {
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    border-left: 0;
   }
 
   .faq-section,

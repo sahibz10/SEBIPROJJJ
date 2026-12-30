@@ -152,17 +152,29 @@ export default function Home() {
               </p>
             </div>
             <div className="fee-grid fee-grid-single">
-              <article className="fee-card fee-card-primary">
-                <p className="card-kicker">Fee-only investment advice</p>
-                <h3>Assets under advice</h3>
-                <p className="fee-amount">2% per annum</p>
-                <p>
-                  Based on the assets on which you seek advice. No hidden
-                  charges, commissions or profit/loss sharing.
-                </p>
-                <Link className="button button-purple" href="/subscribe-now">
-                  Subscribe Now <span aria-hidden="true">↗</span>
-                </Link>
+              <article className="fee-card fee-card-primary fee-card-feature">
+                <div className="fee-card-copy">
+                  <p className="card-kicker">Fee-only investment advice</p>
+                  <h3>Assets under advice</h3>
+                  <p>Based on the assets on which you seek advice.</p>
+                  <Link className="button button-gold" href="/subscribe-now">
+                    Subscribe Now <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+                <div className="fee-rate-display">
+                  <span aria-hidden="true" className="fee-rate-orbit fee-rate-orbit-outer" />
+                  <span aria-hidden="true" className="fee-rate-orbit fee-rate-orbit-inner" />
+                  <span className="fee-rate-copy">
+                    <span className="fee-rate-value">2%</span>
+                    <span className="fee-rate-period">per annum</span>
+                  </span>
+                  <span className="fee-rate-stamp">One transparent fee</span>
+                </div>
+                <ul aria-label="Fee benefits" className="fee-card-benefits">
+                  <li>No hidden charges</li>
+                  <li>No commissions</li>
+                  <li>No profit/loss sharing</li>
+                </ul>
               </article>
             </div>
           </div>
