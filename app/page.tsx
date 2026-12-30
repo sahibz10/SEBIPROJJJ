@@ -217,42 +217,49 @@ export default function Home() {
 
         <section aria-labelledby="fees-title" className="section fees-section" id="fees">
           <div className="page-width">
-            <div className="section-intro">
+            <div className="fees-intro">
               <div>
                 <p className="eyebrow">Simple and transparent</p>
                 <h2 id="fees-title">One clear fee, agreed<br />before we begin</h2>
               </div>
               <p>
-                Fees stay within the limits set by SEBI and are paid through
-                banking channels, never in cash.
+                An annual advisory fee based on the assets on which you seek
+                advice. Payments are made through banking channels, never in cash.
               </p>
             </div>
-            <div className="fee-grid fee-grid-single">
-              <article className="fee-card fee-card-primary fee-card-feature">
-                <div className="fee-card-copy">
-                  <p className="card-kicker">Fee-only investment advice</p>
+            <article className="fees-overview">
+              <div className="fees-overview-rate">
+                <span className="fees-overview-label">Annual advisory fee</span>
+                <div className="fees-rate-lockup">
+                  <span>2</span><span>%</span>
+                </div>
+                <p className="fees-rate-period">per annum</p>
+                <div className="fees-rate-accent" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <p className="fees-rate-caption">Calculated on Assets Under Advice</p>
+              </div>
+              <div className="fees-overview-details">
+                <div className="fees-overview-copy">
+                  <p className="fees-overview-kicker">Fee basis</p>
                   <h3>Assets under advice</h3>
-                  <p>Based on the assets on which you seek advice.</p>
+                  <p>The fee is based on the assets on which you seek advice.</p>
+                </div>
+                <ul aria-label="Fee assurances" className="fees-assurances">
+                  <li><span aria-hidden="true">01</span>No hidden charges</li>
+                  <li><span aria-hidden="true">02</span>No commissions</li>
+                  <li><span aria-hidden="true">03</span>No profit/loss sharing</li>
+                </ul>
+                <div className="fees-overview-footer">
+                  <p>Within applicable SEBI limits</p>
                   <Link className="button button-gold" href="/subscribe-now">
                     Subscribe Now <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-                <div className="fee-rate-display">
-                  <span aria-hidden="true" className="fee-rate-orbit fee-rate-orbit-outer" />
-                  <span aria-hidden="true" className="fee-rate-orbit fee-rate-orbit-inner" />
-                  <span className="fee-rate-copy">
-                    <span className="fee-rate-value">2%</span>
-                    <span className="fee-rate-period">per annum</span>
-                  </span>
-                  <span className="fee-rate-stamp">One transparent fee</span>
-                </div>
-                <ul aria-label="Fee benefits" className="fee-card-benefits">
-                  <li>No hidden charges</li>
-                  <li>No commissions</li>
-                  <li>No profit/loss sharing</li>
-                </ul>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </section>
 
