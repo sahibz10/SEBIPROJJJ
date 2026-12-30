@@ -5229,3 +5229,158 @@ a.footer-contact-item:hover {
     font-size: 39px;
   }
 }
+
+@keyframes site-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes site-scroll-fade {
+  from {
+    opacity: 0.35;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.site-revealed {
+  animation: site-reveal-up 700ms cubic-bezier(.2, .75, .25, 1) backwards;
+  animation-delay: var(--site-reveal-delay, 0ms);
+}
+
+@supports (animation-timeline: view()) {
+  main section:not(.site-revealed),
+  main section article:not(.site-revealed),
+  main .faq-list > details:not(.site-revealed),
+  main .steps-list > li:not(.site-revealed) {
+    animation-name: site-scroll-fade;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes hero-ring-float {
+  to {
+    transform: translateY(calc(-50% - 12px)) rotate(18deg);
+  }
+}
+
+@keyframes menu-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.advisory-page-hero::after,
+.team-page-hero::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: clamp(24px, 11vw, 170px);
+  width: clamp(190px, 28vw, 390px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 209 90 / 20%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgb(255 209 90 / 4%), 0 0 0 68px rgb(255 255 255 / 2%);
+  content: "";
+  animation: hero-ring-float 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.nav-inner > a {
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.nav-inner > a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--gold);
+  content: "";
+  transition: transform 220ms ease;
+}
+
+.nav-inner > a:hover::after,
+.nav-inner > a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.mobile-menu > summary span {
+  transition: transform 200ms ease;
+}
+
+.mobile-menu[open] > summary span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.mobile-menu[open] > summary span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.mobile-menu[open] nav,
+.disclosure-menu[open] .disclosure-dropdown {
+  animation: menu-drop-in 200ms ease both;
+}
+
+main article {
+  transition:
+    transform 280ms cubic-bezier(.2, .75, .25, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+main details[open] > :not(summary) {
+  animation: site-reveal-up 320ms ease both;
+}
+
+@media (hover: hover) {
+  main article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgb(43 16 87 / 11%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-revealed,
+  .advisory-page-hero::after,
+  .team-page-hero::after,
+  .mobile-menu > summary span,
+  .mobile-menu[open] nav,
+  .disclosure-menu[open] .disclosure-dropdown,
+  main details[open] > :not(summary),
+  main section:not(.site-revealed),
+  main section article:not(.site-revealed),
+  main .faq-list > details:not(.site-revealed),
+  main .steps-list > li:not(.site-revealed) {
+    animation: none;
+  }
+
+  .nav-inner > a,
+  .nav-inner > a::after,
+  .mobile-menu > summary span,
+  main article {
+    transition: none;
+  }
+}

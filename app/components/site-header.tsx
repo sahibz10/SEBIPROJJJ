@@ -41,7 +41,7 @@ export default function SiteHeader({ activePage }: SiteHeaderProps) {
           </Link>
         </div>
         <details className="mobile-menu">
-          <summary aria-label="Open navigation menu">
+          <summary aria-label="Toggle navigation menu">
             <span />
             <span />
           </summary>
