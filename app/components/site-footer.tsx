@@ -3,7 +3,7 @@ import Link from "next/link";
 import logo from "../logosebi.png";
 
 const footerQuickLinks = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Fees", href: "/fees" },
   { label: "Our Team", href: "/our-team" },
   { label: "Subscribe Now", href: "/subscribe-now" },
@@ -21,7 +21,7 @@ const footerQuickLinks = [
 ];
 
 type SiteFooterProps = {
-  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works";
+  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works" | "Services";
 };
 
 export default function SiteFooter({ activePage }: SiteFooterProps) {
@@ -96,15 +96,12 @@ export default function SiteFooter({ activePage }: SiteFooterProps) {
           </div>
         </nav>
         <div className="policy-placeholders">
-          <article id="refund-policy">
+          <Link className="policy-placeholder-link" href="/#refund-policy" id="refund-policy">
             <h3>Refund Policy</h3>
-          </article>
-          <article id="privacy-policy">
-            <h3>Privacy Policy</h3>
-          </article>
-          <article id="terms-conditions">
+          </Link>
+          <Link className="policy-placeholder-link" href="/#terms-conditions" id="terms-conditions">
             <h3>Terms &amp; Conditions</h3>
-          </article>
+          </Link>
         </div>
         <section aria-label="Investment risk disclaimers" className="footer-disclaimer">
           <p>

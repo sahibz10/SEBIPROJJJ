@@ -4,7 +4,7 @@ import logo from "../logosebi.png";
 
 const navigation = [
   { label: "Home", href: "/#home" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Fees", href: "/fees" },
   { label: "Our Team", href: "/our-team" },
   { label: "How it Works", href: "/how-it-works" },
@@ -13,7 +13,7 @@ const navigation = [
 ];
 
 type SiteHeaderProps = {
-  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works";
+  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works" | "Services";
 };
 
 export default function SiteHeader({ activePage }: SiteHeaderProps) {
