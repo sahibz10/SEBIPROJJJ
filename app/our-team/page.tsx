@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/app/components/site-footer";
 import SiteHeader from "@/app/components/site-header";
+import ScrollRevealGroup from "@/app/components/scroll-reveal-group";
 
 export const metadata: Metadata = {
   title: "Meet the Founders | HC JAIN EQUITY ADVISORY",
@@ -84,6 +85,34 @@ export default function OurTeam() {
                 past couple of years simplifying equity investing for a wide
                 retail audience through education-focused content.
               </p>
+            </div>
+            <ScrollRevealGroup className="team-founder-cards">
+              {founders.map((founder, index) => (
+                <article
+                  className="team-founder-card"
+                  data-reveal
+                  key={founder.name}
+                >
+                  <span className="team-founder-number">0{index + 1}</span>
+                  <span aria-hidden="true" className="team-founder-monogram">
+                    {founder.initials}
+                  </span>
+                  <h2>{founder.name}</h2>
+                  <p className="team-founder-qualification">{founder.qualifications.join(" · ")}</p>
+                  <p className="team-founder-focus">{founder.focus}</p>
+                </article>
+              ))}
+            </ScrollRevealGroup>
+          </div>
+        </section>
+
+        <section aria-labelledby="team-story-title" className="team-story-section">
+          <div className="page-width team-story-layout">
+            <div className="team-story-heading">
+              <p className="team-page-eyebrow">Where it began</p>
+              <h2 id="team-story-title">The story behind HC Jain</h2>
+            </div>
+            <div className="team-story-copy">
               <p>
                 Their passion for equities took root early and inspired them
                 to advise family, friends and acquaintances on wealth
@@ -95,19 +124,6 @@ export default function OurTeam() {
                 Harish Chand Jain, who passed away at an early age. They intend
                 to keep their father’s name alive for generations to come.
               </p>
-            </div>
-            <div aria-label="The founders" className="team-founder-cards">
-              {founders.map((founder, index) => (
-                <article className="team-founder-card" key={founder.name}>
-                  <span className="team-founder-number">0{index + 1}</span>
-                  <span aria-hidden="true" className="team-founder-monogram">
-                    {founder.initials}
-                  </span>
-                  <h2>{founder.name}</h2>
-                  <p className="team-founder-qualification">{founder.qualifications.join(" · ")}</p>
-                  <p className="team-founder-focus">{founder.focus}</p>
-                </article>
-              ))}
             </div>
           </div>
         </section>
@@ -122,9 +138,13 @@ export default function OurTeam() {
                 of specialisation.
               </p>
             </div>
-            <div className="team-profile-grid">
+            <ScrollRevealGroup className="team-profile-grid">
               {founders.map((founder, index) => (
-                <article className="team-profile-card" key={founder.name}>
+                <article
+                  className="team-profile-card"
+                  data-reveal
+                  key={founder.name}
+                >
                   <header className="team-profile-header">
                     <span aria-hidden="true" className="team-profile-monogram">
                       {founder.initials}
@@ -137,41 +157,43 @@ export default function OurTeam() {
                       </p>
                     </div>
                   </header>
-                  <section className="team-profile-section team-certifications">
-                    <h4>Certifications</h4>
-                    <ul className="team-profile-list">
-                      {founder.certifications.map((certification) => (
-                        <li key={certification}>{certification}</li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section className="team-profile-section team-work-profile">
-                    <h4>Current Work Profile</h4>
-                    <ul className="team-profile-list">
-                      {founder.currentWorkProfile.map((role) => (
-                        <li key={role}>{role}</li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section className="team-profile-section team-specialisations">
-                    <h4>Specialisation</h4>
-                    <ul className="team-specialisation-list">
-                      {founder.specialisations.map((specialisation) => (
-                        <li key={specialisation}>{specialisation}</li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section className="team-profile-section team-past-experience">
-                    <h4>Past Experience / Work</h4>
-                    <ul className="team-profile-list">
-                      {founder.pastExperience.map((experience) => (
-                        <li key={experience}>{experience}</li>
-                      ))}
-                    </ul>
-                  </section>
+                  <div className="team-profile-sections">
+                    <section className="team-profile-section team-certifications">
+                      <h4>Certifications</h4>
+                      <ul className="team-profile-list">
+                        {founder.certifications.map((certification) => (
+                          <li key={certification}>{certification}</li>
+                        ))}
+                      </ul>
+                    </section>
+                    <section className="team-profile-section team-work-profile">
+                      <h4>Current Work Profile</h4>
+                      <ul className="team-profile-list">
+                        {founder.currentWorkProfile.map((role) => (
+                          <li key={role}>{role}</li>
+                        ))}
+                      </ul>
+                    </section>
+                    <section className="team-profile-section team-specialisations">
+                      <h4>Specialisation</h4>
+                      <ul className="team-specialisation-list">
+                        {founder.specialisations.map((specialisation) => (
+                          <li key={specialisation}>{specialisation}</li>
+                        ))}
+                      </ul>
+                    </section>
+                    <section className="team-profile-section team-past-experience">
+                      <h4>Past Experience / Work</h4>
+                      <ul className="team-profile-list">
+                        {founder.pastExperience.map((experience) => (
+                          <li key={experience}>{experience}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  </div>
                 </article>
               ))}
-            </div>
+            </ScrollRevealGroup>
             <div className="team-page-cta">
               <div>
                 <p className="team-page-eyebrow">Thoughtful, research-led guidance</p>

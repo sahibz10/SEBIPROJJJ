@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import ScrollRevealGroup from "@/app/components/scroll-reveal-group";
 
 const principles = [
   {
@@ -151,15 +153,20 @@ export default function HomepageContent() {
             Markets do not reward activity; but reward decisions that are researched, sized correctly and stayed with through noise. Most investors lose money not because they lack information, but because they lack a process. We, as an Investment Adviser supply that process.
           </p>
         </div>
-        <div className="preview-principles">
+        <ScrollRevealGroup className="preview-principles">
           {principles.map((principle, index) => (
-            <article className="preview-principle-card" key={principle.title}>
+            <article
+              className="preview-principle-card"
+              data-reveal
+              key={principle.title}
+              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+            >
               <span className="preview-card-number">{String(index + 1).padStart(2, "0")}</span>
               <h3>{principle.title}</h3>
               <p>{principle.description}</p>
             </article>
           ))}
-        </div>
+        </ScrollRevealGroup>
         <div className="preview-mid-cta">
           <p>Looking for advice built around your situation?</p>
           <a className="preview-button preview-button-gold" href={whatsappUrl} rel="noreferrer" target="_blank">
@@ -189,15 +196,20 @@ export default function HomepageContent() {
           <p className="preview-kicker">A relationship built on clarity</p>
           <h2 id="why-us-title">Why Prefer Us?</h2>
         </div>
-        <div className="preview-reasons">
+        <ScrollRevealGroup className="preview-reasons">
           {reasons.map((reason, index) => (
-            <article className="preview-reason-card" key={reason.title}>
+            <article
+              className="preview-reason-card"
+              data-reveal
+              key={reason.title}
+              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
+            >
               <span className="preview-reason-number">{String(index + 1).padStart(2, "0")}</span>
               <h3>{reason.title}</h3>
               <p>{reason.description}</p>
             </article>
           ))}
-        </div>
+        </ScrollRevealGroup>
         <div className="preview-final-cta">
           <div>
             <p className="preview-kicker">Start with a conversation</p>
