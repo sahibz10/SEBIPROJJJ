@@ -570,28 +570,13 @@ h2,
 
 .service-art {
   position: relative;
-  display: grid;
   height: 265px;
-  align-items: end;
-  justify-items: center;
   margin-bottom: 25px;
   overflow: hidden;
+  isolation: isolate;
   border-radius: 150px 150px 0 0;
   background: radial-gradient(ellipse at 50% 35%, #653baa, #3b176e 75%);
   transition: border-radius 260ms ease, box-shadow 260ms ease;
-}
-
-.service-art::before {
-  position: absolute;
-  top: 34%;
-  left: 50%;
-  width: 45%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border: 10px solid rgb(255 209 90 / 76%);
-  border-radius: 50%;
-  content: "";
-  transition: transform 380ms ease;
 }
 
 .service-card:hover .service-art {
@@ -599,54 +584,82 @@ h2,
   box-shadow: 0 18px 34px rgb(43 16 87 / 18%);
 }
 
-.service-card:hover .service-art::before {
-  transform: translateX(-50%) rotate(9deg);
-}
-
-@keyframes service-orb-float {
-  to {
-    transform: translateY(-10px) scale(1.04);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .service-card:hover .service-orb {
-    animation: service-orb-float 1.8s ease-in-out infinite alternate;
-  }
-}
-
-.service-art-2::before { width: 26%; border-width: 7px; }
-.service-art-3::before { width: 37%; border-color: #e4c04f; }
-.service-art-4::before { width: 44%; border-color: #a9874c; }
-
-.service-orb {
+.service-illustration {
   position: absolute;
-  z-index: 1;
-  bottom: 38%;
-  width: 29%;
-  aspect-ratio: 1;
-  border: 5px solid #f3d16a;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 26%, #fff5b4, #d49b31 67%, #88461c);
-  box-shadow: 0 0 24px rgb(255 209 90 / 40%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 500ms cubic-bezier(.2, .75, .25, 1);
 }
 
-.service-art-2 .service-orb { width: 20%; }
-.service-art-4 .service-orb { background: radial-gradient(circle at 30% 25%, #f6eafd, #a788c1 70%, #543478); }
-
-.service-plinth {
-  position: relative;
-  z-index: 2;
-  width: 78%;
-  height: 26%;
-  background: linear-gradient(180deg, #fff, #d8d1dc);
-  box-shadow: 0 12px 13px rgb(0 0 0 / 24%);
+.service-card:hover .service-illustration {
+  transform: scale(1.045) translateY(-3px);
 }
 
-.service-art-2 .service-plinth {
-  width: 90%;
-  height: 16%;
-  margin-bottom: 15%;
+@keyframes service-chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes service-bars-rise {
+  from { transform: scaleY(.55); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes service-dot-pulse {
+  to { transform: scale(1.35); }
+}
+
+@keyframes service-allocation-grow {
+  from { transform: scaleX(.82); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes service-research-sweep {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-chart-line {
+    stroke-dasharray: 270;
+    stroke-dashoffset: 270;
+    animation: service-chart-draw 1.6s .2s ease-out forwards;
+  }
+
+  .service-art-1 rect:nth-of-type(3),
+  .service-art-1 rect:nth-of-type(4),
+  .service-art-1 rect:nth-of-type(5),
+  .service-art-1 rect:nth-of-type(6),
+  .service-art-1 rect:nth-of-type(7),
+  .service-art-1 rect:nth-of-type(8) {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: service-bars-rise 700ms ease-out both;
+  }
+
+  .service-fund-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: service-dot-pulse 1.8s ease-in-out infinite alternate;
+  }
+
+  .service-fund-dot-2 { animation-delay: 400ms; }
+  .service-fund-dot-3 { animation-delay: 800ms; }
+
+  .service-allocation-bar {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: service-allocation-grow 900ms ease-out both;
+  }
+
+  .service-allocation-bar-2 { animation-delay: 120ms; }
+  .service-allocation-bar-3 { animation-delay: 240ms; }
+
+  .service-research-glass {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: service-research-sweep 2.8s ease-in-out infinite alternate;
+  }
 }
 
 .card-kicker {

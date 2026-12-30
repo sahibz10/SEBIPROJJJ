@@ -8,28 +8,105 @@ const services = [
   {
     number: "01",
     name: "Listed equities",
+    visual: "equities",
     description:
       "Research-led advice on what to buy, hold, reduce or exit, explained with reasons.",
   },
   {
     number: "02",
     name: "Mutual funds",
+    visual: "funds",
     description:
       "Recommendations begin with your goals, risk tolerance and existing investments.",
   },
   {
     number: "03",
     name: "Portfolio construction",
+    visual: "portfolio",
     description:
       "Position sizing, sector exposure and overlap considered across your portfolio.",
   },
   {
     number: "04",
     name: "Ongoing research",
+    visual: "research",
     description:
       "Annual reports, results and business developments monitored consistently.",
   },
 ];
+
+type ServiceVisual = (typeof services)[number]["visual"];
+
+function ServiceArtwork({ visual }: { visual: ServiceVisual }) {
+  if (visual === "equities") {
+    return (
+      <svg className="service-illustration" viewBox="0 0 320 265" aria-hidden="true">
+        <rect x="38" y="46" width="244" height="164" rx="18" fill="#28134d" stroke="#a988ce" strokeOpacity=".7" />
+        <circle cx="57" cy="64" r="3" fill="#f3d16a" />
+        <circle cx="69" cy="64" r="3" fill="#a988ce" />
+        <path d="M56 91h53M56 101h31" stroke="#a988ce" strokeOpacity=".55" strokeLinecap="round" />
+        <path d="M60 172h204M60 145h204M60 118h204" stroke="#fff" strokeOpacity=".1" />
+        <path d="M78 164v-21h12v21m20 0v-36h12v36m20 0v-50h12v50m20 0v-29h12v29m20 0v-67h12v67m20 0v-45h12v45" fill="#d7ad4c" fillOpacity=".8" />
+        <path className="service-chart-line" d="m63 151 34-17 29 7 28-26 30 10 34-28 37-12" fill="none" stroke="#fff1b1" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="255" cy="85" r="5" fill="#fff1b1" />
+        <rect x="96" y="215" width="128" height="7" rx="3.5" fill="#d8c8ed" fillOpacity=".8" />
+      </svg>
+    );
+  }
+
+  if (visual === "funds") {
+    return (
+      <svg className="service-illustration" viewBox="0 0 320 265" aria-hidden="true">
+        <rect x="54" y="39" width="212" height="190" rx="18" fill="#fffaf0" />
+        <path d="M77 67h81M77 77h48" stroke="#7349a2" strokeOpacity=".45" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="125" cy="145" r="43" fill="none" stroke="#e9ddf5" strokeWidth="18" />
+        <circle cx="125" cy="145" r="43" fill="none" stroke="#d4aa45" strokeWidth="18" strokeDasharray="93 270" transform="rotate(-90 125 145)" />
+        <circle cx="125" cy="145" r="43" fill="none" stroke="#7651a0" strokeWidth="18" strokeDasharray="61 270" strokeDashoffset="-100" transform="rotate(-90 125 145)" />
+        <circle cx="125" cy="145" r="43" fill="none" stroke="#b48bcf" strokeWidth="18" strokeDasharray="48 270" strokeDashoffset="-168" transform="rotate(-90 125 145)" />
+        <path d="M190 117h48M190 128h34M190 153h48M190 164h34M190 189h48" stroke="#6b4b8a" strokeOpacity=".42" strokeWidth="5" strokeLinecap="round" />
+        <circle className="service-fund-dot service-fund-dot-1" cx="181" cy="119" r="4" fill="#d4aa45" />
+        <circle className="service-fund-dot service-fund-dot-2" cx="181" cy="155" r="4" fill="#7651a0" />
+        <circle className="service-fund-dot service-fund-dot-3" cx="181" cy="191" r="4" fill="#b48bcf" />
+        <path d="M82 213h156" stroke="#d8c8ed" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (visual === "portfolio") {
+    return (
+      <svg className="service-illustration" viewBox="0 0 320 265" aria-hidden="true">
+        <rect x="39" y="48" width="242" height="168" rx="18" fill="#28134d" stroke="#a988ce" strokeOpacity=".7" />
+        <path d="M60 72h72M60 82h42" stroke="#d8c8ed" strokeOpacity=".7" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="226" cy="79" r="17" fill="none" stroke="#d5aa45" strokeWidth="7" strokeDasharray="74 34" transform="rotate(-38 226 79)" />
+        <path d="M62 112h196M62 148h196M62 184h196" stroke="#fff" strokeOpacity=".12" />
+        <path className="service-allocation-bar service-allocation-bar-1" d="M62 113h83" stroke="#d5aa45" strokeWidth="11" strokeLinecap="round" />
+        <path className="service-allocation-bar service-allocation-bar-2" d="M62 149h132" stroke="#b48bcf" strokeWidth="11" strokeLinecap="round" />
+        <path className="service-allocation-bar service-allocation-bar-3" d="M62 185h108" stroke="#f3e8cb" strokeWidth="11" strokeLinecap="round" />
+        <rect x="157" y="107" width="52" height="12" rx="6" fill="#d5aa45" fillOpacity=".35" />
+        <rect x="207" y="143" width="42" height="12" rx="6" fill="#b48bcf" fillOpacity=".4" />
+        <rect x="183" y="179" width="66" height="12" rx="6" fill="#f3e8cb" fillOpacity=".28" />
+        <path d="M93 223h134" stroke="#d8c8ed" strokeWidth="7" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg className="service-illustration" viewBox="0 0 320 265" aria-hidden="true">
+      <path d="M76 45h142l31 31v151H76z" fill="#fffaf0" />
+      <path d="M218 45v32h31" fill="#eadcf6" />
+      <path d="M99 84h92M99 96h65" stroke="#7651a0" strokeOpacity=".55" strokeWidth="4" strokeLinecap="round" />
+      <rect x="99" y="116" width="96" height="70" rx="8" fill="#f0e7f7" />
+      <path d="M111 173v-20h11v20m15 0v-34h11v34m15 0v-26h11v26" fill="#b48bcf" />
+      <path d="m111 148 24-12 17 7 26-18" fill="none" stroke="#b98228" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M99 200h98M99 210h72" stroke="#7651a0" strokeOpacity=".35" strokeWidth="4" strokeLinecap="round" />
+      <g className="service-research-glass">
+        <circle cx="224" cy="169" r="28" fill="none" stroke="#d5aa45" strokeWidth="8" />
+        <path d="m244 190 22 22" stroke="#d5aa45" strokeWidth="10" strokeLinecap="round" />
+        <circle cx="224" cy="169" r="9" fill="#b48bcf" fillOpacity=".75" />
+      </g>
+    </svg>
+  );
+}
 
 const steps = [
   ["First call", "You tell us what you need. We say honestly if we can help."],
@@ -94,9 +171,8 @@ export default function Home() {
             <div className="service-grid">
               {services.map((service, index) => (
                 <article className="service-card" key={service.name}>
-                  <div className={`service-art service-art-${index + 1}`} aria-hidden="true">
-                    <span className="service-orb" />
-                    <span className="service-plinth" />
+                  <div className={`service-art service-art-${index + 1}`}>
+                    <ServiceArtwork visual={service.visual} />
                   </div>
                   <p className="card-kicker">{service.number} / Advisory</p>
                   <h3>{service.name}</h3>
