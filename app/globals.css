@@ -3252,6 +3252,18 @@ a.footer-contact-item:hover {
   --info-muted: #786a65;
 }
 
+.fees-page {
+  --team-purple: var(--info-purple);
+  --team-paper: var(--info-paper);
+  --team-orange: var(--info-orange);
+}
+
+.how-it-works-page {
+  --team-purple: var(--info-purple);
+  --team-paper: var(--info-paper);
+  --team-orange: var(--info-orange);
+}
+
 .advisory-page-hero {
   position: relative;
   overflow: hidden;
@@ -3486,6 +3498,376 @@ a.footer-contact-item:hover {
   color: var(--info-purple);
 }
 
+.fees-content .advisory-page-section-heading {
+  margin-bottom: 27px;
+}
+
+.fees-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fees-overview-card {
+  min-height: 168px;
+  padding: 22px;
+  border: 1px solid #e4d9ed;
+  background: #fff;
+}
+
+.fees-overview-index,
+.fees-example-index {
+  color: #a75920;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.fees-overview-card h3 {
+  margin: 20px 0 5px;
+  color: var(--info-purple);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.fees-overview-card p {
+  margin: 0;
+  color: var(--info-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fees-no-sharing {
+  background: #f7f3fa;
+}
+
+.fees-hero-fee p {
+  margin: 17px 0 4px;
+  color: var(--info-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 5vw, 58px);
+  line-height: 1.1;
+}
+
+.fees-hero-fee small {
+  color: #e0d1eb;
+  font-size: 12px;
+}
+
+.fees-aua-panel {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 40px;
+  margin-top: 20px;
+  padding: 32px;
+  border: 1px solid #e4d9ed;
+  background: #fff;
+}
+
+.fees-section-kicker {
+  margin: 0 0 9px;
+  color: #a75920;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fees-aua-panel h3,
+.fees-example-card h3 {
+  margin: 0;
+  color: var(--info-purple);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.fees-aua-list {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fees-aua-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.fees-aua-list li > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid #e4d9ed;
+  border-radius: 50%;
+  color: var(--info-purple);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.fees-aua-list strong {
+  color: var(--info-ink);
+  font-size: 13px;
+}
+
+.fees-aua-list p {
+  margin: 2px 0 0;
+  color: var(--info-muted);
+  font-size: 12px;
+}
+
+.fees-calculation-section {
+  margin-top: 76px;
+}
+
+.fees-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fees-example-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #e4d9ed;
+  background: #fff;
+  box-shadow: 0 14px 36px rgb(43 16 87 / 5%);
+}
+
+.fees-example-index {
+  position: absolute;
+  top: 26px;
+  right: 27px;
+  color: rgb(167 89 32 / 72%);
+}
+
+.fees-example-card .fees-section-kicker {
+  max-width: calc(100% - 35px);
+}
+
+.fees-example-card h3 {
+  margin-bottom: 12px;
+}
+
+.fees-example-card > p:not(.fees-section-kicker) {
+  margin: 0 0 20px;
+  color: var(--info-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.fees-math {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f7f3fa;
+}
+
+.fees-math span,
+.fees-renewal-scenarios span {
+  color: var(--info-muted);
+  font-size: 11px;
+}
+
+.fees-math strong,
+.fees-renewal-scenarios strong {
+  color: var(--info-purple);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.fees-renewal-scenarios {
+  display: grid;
+  gap: 1px;
+  background: #e4d9ed;
+}
+
+.fees-renewal-scenarios > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #f7f3fa;
+}
+
+.fees-top-up-card {
+  grid-column: 1 / -1;
+}
+
+.fees-top-up-details {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #eee8f0;
+}
+
+.fees-top-up-details > p {
+  margin: 0;
+  color: var(--info-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.fees-content-note {
+  margin: 18px 0 0;
+  padding-left: 13px;
+  border-left: 2px solid var(--info-orange);
+  color: var(--info-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.fees-minimum-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+  margin-top: 72px;
+  padding: 32px;
+  border: 1px solid rgb(255 209 90 / 38%);
+  background:
+    radial-gradient(ellipse at 92% 10%, rgb(118 84 173 / 30%), transparent 50%),
+    var(--info-purple);
+  color: var(--info-paper);
+}
+
+.fees-minimum-panel .fees-section-kicker {
+  color: var(--info-orange);
+}
+
+.fees-minimum-panel h2 {
+  margin: 0 0 10px;
+  color: var(--info-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.fees-minimum-panel > div > p:last-child {
+  margin: 0;
+  color: #e0d1eb;
+  font-size: 12px;
+}
+
+.fees-minimum-panel ul {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  margin: 0;
+  padding-left: 19px;
+  color: #eee5f2;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.fees-minimum-panel li::marker {
+  color: var(--info-gold);
+}
+
+.fees-minimum-panel .fees-content-note {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  border-color: var(--info-orange);
+  color: #e0d1eb;
+}
+
+.fees-page-cta {
+  margin-top: 30px;
+}
+
+.fees-page-cta .button {
+  flex: 0 0 auto;
+}
+
+.process-page-content .advisory-page-section-heading {
+  max-width: 760px;
+}
+
+.process-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-page-card {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 17px;
+  padding: 26px;
+  border: 1px solid #e4d9ed;
+  background: #fff;
+  box-shadow: 0 14px 36px rgb(43 16 87 / 5%);
+}
+
+.process-page-number {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #e4d9ed;
+  border-radius: 50%;
+  background: #f8f4fb;
+  color: var(--info-purple);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.process-page-kicker {
+  margin: 0 0 7px;
+  color: #a75920;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.process-page-card h3 {
+  margin: 0 0 10px;
+  color: var(--info-purple);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.process-page-card > div > p:last-child {
+  margin: 0;
+  color: var(--info-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.process-page-cta {
+  align-items: flex-start;
+  margin-top: 30px;
+}
+
+.process-page-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.process-page-cta-actions .button {
+  min-height: 48px;
+}
+
 @media (max-width: 900px) {
   .advisory-page-hero-inner {
     grid-template-columns: 1fr;
@@ -3495,6 +3877,19 @@ a.footer-contact-item:hover {
 
   .advisory-page-note {
     max-width: 620px;
+  }
+
+  .fees-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fees-aua-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .process-page-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3513,6 +3908,34 @@ a.footer-contact-item:hover {
     min-height: 0;
     padding: 26px;
   }
+
+  .fees-example-grid,
+  .fees-top-up-details,
+  .fees-minimum-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .fees-top-up-card,
+  .fees-minimum-panel .fees-content-note {
+    grid-column: auto;
+  }
+
+  .fees-minimum-panel {
+    padding: 26px;
+  }
+
+  .process-page-card {
+    padding: 22px;
+  }
+
+  .process-page-cta {
+    flex-direction: column;
+  }
+
+  .process-page-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 420px) {
@@ -3523,5 +3946,15 @@ a.footer-contact-item:hover {
   .advisory-choice-card .button,
   .advisory-contact-card .button {
     width: 100%;
+  }
+
+  .fees-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fees-math,
+  .fees-renewal-scenarios > div {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

@@ -5,15 +5,15 @@ import logo from "../logosebi.png";
 const navigation = [
   { label: "Home", href: "/#home" },
   { label: "Services", href: "/#services" },
-  { label: "Fees", href: "/#fees" },
+  { label: "Fees", href: "/fees" },
   { label: "Our Team", href: "/our-team" },
-  { label: "How it Works", href: "/#how-it-works" },
+  { label: "How it Works", href: "/how-it-works" },
   { label: "Investor Charter", href: "/#investor-charter" },
   { label: "Complaint Table", href: "/#complaint-table" },
 ];
 
 type SiteHeaderProps = {
-  activePage?: "Our Team" | "Subscribe Now" | "Contact Us";
+  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works";
 };
 
 export default function SiteHeader({ activePage }: SiteHeaderProps) {

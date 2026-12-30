@@ -81,10 +81,10 @@ export default function SubscribeNowPreview() {
                 >
                   Buy Subscription
                 </button>
-                <p className="advisory-link-note">
+                {/* <p className="advisory-link-note">
                   The Client Onboarding Module link will be added when
                   available.
-                </p>
+                </p> */}
               </article>
             </div>
 

@@ -4,11 +4,11 @@ import logo from "../logosebi.png";
 
 const footerQuickLinks = [
   { label: "Services", href: "/#services" },
-  { label: "Fees", href: "/#fees" },
+  { label: "Fees", href: "/fees" },
   { label: "Our Team", href: "/our-team" },
   { label: "Subscribe Now", href: "/subscribe-now" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "How it Works", href: "/#how-it-works" },
+  { label: "How it Works", href: "/how-it-works" },
   { label: "Investor Charter", href: "/#investor-charter" },
   { label: "MITC – Investment Adviser", href: "/#mitc" },
   { label: "Complaint Table", href: "/#complaint-table" },
@@ -21,7 +21,7 @@ const footerQuickLinks = [
 ];
 
 type SiteFooterProps = {
-  activePage?: "Our Team" | "Subscribe Now" | "Contact Us";
+  activePage?: "Our Team" | "Subscribe Now" | "Contact Us" | "Fees" | "How it Works";
 };
 
 export default function SiteFooter({ activePage }: SiteFooterProps) {
