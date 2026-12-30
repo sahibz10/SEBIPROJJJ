@@ -1,69 +1,350 @@
-import Image from "next/image";
+import Link from "next/link";
+import SiteFooter from "@/app/components/site-footer";
+import SiteHeader from "@/app/components/site-header";
+import HomepageContent from "@/app/homepage-content";
+import ContactForm from "@/app/contact-form";
+
+const services = [
+  {
+    number: "01",
+    name: "Listed equities",
+    description:
+      "Research-led advice on what to buy, hold, reduce or exit, explained with reasons.",
+  },
+  {
+    number: "02",
+    name: "Mutual funds",
+    description:
+      "Recommendations begin with your goals, risk tolerance and existing investments.",
+  },
+  {
+    number: "03",
+    name: "Portfolio construction",
+    description:
+      "Position sizing, sector exposure and overlap considered across your portfolio.",
+  },
+  {
+    number: "04",
+    name: "Ongoing research",
+    description:
+      "Annual reports, results and business developments monitored consistently.",
+  },
+];
+
+const steps = [
+  ["First call", "You tell us what you need. We say honestly if we can help."],
+  [
+    "Agreement and KYC",
+    "Scope, fees and terms are agreed before any advice begins.",
+  ],
+  [
+    "Risk profile",
+    "We assess how much risk you can take, and how much you want to take.",
+  ],
+  [
+    "Written advice",
+    "You receive reasoned recommendations and decide whether to act.",
+  ],
+  [
+    "Ongoing research",
+    "We monitor businesses and explain the advice through changing markets.",
+  ],
+];
+
+const complaints = [
+  "Directly from investors",
+  "SEBI (SCORES)",
+  "Other sources",
+  "Total",
+];
+
+const registrationDetails = [
+  ["Registered name", "[Name as shown on SEBI certificate]"],
+  ["SEBI registration number", "[INA number]"],
+  ["Type and validity", "[Individual / non-individual, validity]"],
+  ["BSE enlistment number", "[Enlistment number]"],
+  ["Registered address", "[Full address and phone]"],
+  ["Principal officer", "[Name, phone and email]"],
+  ["Compliance and grievance officer", "[Name, phone and email]"],
+  ["SEBI regional or local office", "[Office address]"],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <SiteHeader />
+
+      <main>
+        <div className="home-preview">
+          <HomepageContent />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <section aria-labelledby="services-title" className="section services-section" id="services">
+          <div className="page-width">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">Focused investment advice</p>
+                <h2 id="services-title">Listed equities and mutual funds</h2>
+              </div>
+              <p>
+                Advice on securities markets, shaped by your goals and risk
+                profile—not a one-size-fits-all model portfolio.
+              </p>
+            </div>
+            <div className="service-grid">
+              {services.map((service, index) => (
+                <article className="service-card" key={service.name}>
+                  <div className={`service-art service-art-${index + 1}`} aria-hidden="true">
+                    <span className="service-orb" />
+                    <span className="service-plinth" />
+                  </div>
+                  <p className="card-kicker">{service.number} / Advisory</p>
+                  <h3>{service.name}</h3>
+                  <p>{service.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="promise-band">
+          <div className="page-width promise-inner">
+            <span aria-hidden="true" className="promise-mark">✳</span>
+            <p>
+              You pay us a fee, and nobody else pays us anything. No commission,
+              no product to push, no promise of returns.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="process-title" className="section process-section" id="how-it-works">
+          <div className="page-width process-layout">
+            <div className="process-aside">
+              <p className="eyebrow">A considered process</p>
+              <h2 id="process-title">Five calm,<br />careful steps</h2>
+              <p>
+                Nothing is recommended until the agreement is signed and your
+                risk profile is done.
+              </p>
+            </div>
+            <ol className="steps-list">
+              {steps.map(([title, description], index) => (
+                <li key={title}>
+                  <span className="step-number">0{index + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section aria-labelledby="fees-title" className="section fees-section" id="fees">
+          <div className="page-width">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">Simple and transparent</p>
+                <h2 id="fees-title">One clear fee, agreed<br />before we begin</h2>
+              </div>
+              <p>
+                Fees stay within the limits set by SEBI and are paid through
+                banking channels, never in cash.
+              </p>
+            </div>
+            <div className="fee-grid fee-grid-single">
+              <article className="fee-card fee-card-primary">
+                <p className="card-kicker">Fee-only investment advice</p>
+                <h3>Assets under advice</h3>
+                <p className="fee-amount">2% per annum</p>
+                <p>
+                  Based on the assets on which you seek advice. No hidden
+                  charges, commissions or profit/loss sharing.
+                </p>
+                <Link className="button button-purple" href="/subscribe-now">
+                  Subscribe Now <span aria-hidden="true">↗</span>
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-title" className="faq-section">
+          <div className="page-width faq-layout">
+            <div>
+              <p className="eyebrow">A little clarity goes a long way</p>
+              <h2 id="faq-title">Questions<br />people ask first</h2>
+            </div>
+            <div className="faq-list">
+              <details open>
+                <summary>Do you guarantee returns?</summary>
+                <p>
+                  No. Markets go up and down, and no registered adviser may
+                  promise a return. Be careful of anyone who does.
+                </p>
+              </details>
+              <details>
+                <summary>Will you hold my money?</summary>
+                <p>
+                  No. Your investments stay in your own name and accounts. You
+                  pay us only the advisory fee.
+                </p>
+              </details>
+              <details>
+                <summary>How do I check your registration?</summary>
+                <p>
+                  Verify the adviser’s name and registration number on SEBI’s
+                  official website before engaging their services.
+                </p>
+              </details>
+              <details>
+                <summary>Do I have to follow your advice?</summary>
+                <p>
+                  No. The decision is always yours, and you can carry out the
+                  plan through any provider you choose.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="contact-title" className="contact-section section-dark" id="contact">
+          <div className="page-width contact-layout">
+            <div className="contact-copy">
+              <p className="eyebrow eyebrow-muted">A good first step</p>
+              <h2 id="contact-title">Begin with a private<br />conversation</h2>
+              <p>
+                Get in touch to discuss our fee-only advisory service. Please
+                don’t send PAN, bank or login details here.
+              </p>
+              <address>
+                <a href="tel:+919151636965">+91-9151-63-69-65</a>
+                <a href="mailto:iahcjainequityadvisory@gmail.com">iahcjainequityadvisory@gmail.com</a>
+                <span>13/1034, Sector 13, Girdhar Marg, Malviya Nagar, Jaipur – 302017</span>
+              </address>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+
+        <section aria-labelledby="charter-title" className="section disclosures-section">
+          <div className="page-width">
+            <div className="charter-row" id="investor-charter">
+              <div>
+                <p className="eyebrow">Your rights and responsibilities</p>
+                <h2 id="charter-title">Investor charter</h2>
+              </div>
+              <div>
+                <p>
+                  What you can expect from us, your rights as an investor, and
+                  what we ask of you.
+                </p>
+                <a className="inline-link" href="#investor-charter">
+                  Read the investor charter <span aria-hidden="true">↗</span>
+                </a>
+                {/* <p className="document-note">Add your approved investor charter PDF link here.</p> */}
+              </div>
+            </div>
+
+            <div className="complaint-section" id="complaint-table">
+              <div className="table-heading">
+                <div>
+                  <p className="eyebrow">Accountability, in the open</p>
+                  <h2>Complaint table</h2>
+                </div>
+                <p>Investor complaints, month ending [Month YYYY]</p>
+              </div>
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Received from</th>
+                      <th scope="col">Pending last month</th>
+                      <th scope="col">Received</th>
+                      <th scope="col">Resolved</th>
+                      <th scope="col">Total pending</th>
+                      <th scope="col">Pending over 3 months</th>
+                      <th scope="col">Average days to resolve</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {complaints.map((source) => (
+                      <tr key={source}>
+                        <th scope="row">{source}</th>
+                        <td>[—]</td>
+                        <td>[—]</td>
+                        <td>[—]</td>
+                        <td>[—]</td>
+                        <td>[—]</td>
+                        <td>[—]</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="document-note">
+                Replace the placeholders with the latest verified monthly complaint data.
+              </p>
+            </div>
+
+            <div className="regulatory-section" id="regulatory-disclosures">
+              <p className="eyebrow">Clear information, always available</p>
+              <h2>Regulatory disclosures</h2>
+              <div className="regulatory-subsection" id="registration-details">
+                <h3>Registration details</h3>
+                <dl className="registration-grid">
+                  {registrationDetails.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="mitc-block" id="mitc">
+                <div>
+                  <h3>MITC</h3>
+                  <p>
+                    The most important terms and conditions of our advisory
+                    agreement. Please read them before you sign.
+                  </p>
+                </div>
+                <a className="inline-link" href="#mitc">
+                  Read the MITC <span aria-hidden="true">↗</span>
+                </a>
+                {/* <p className="document-note">Add your approved MITC PDF link here.</p> */}
+              </div>
+              <div className="grievance-block" id="grievance-redressal">
+                <h3>Grievance redressal</h3>
+                <div className="grievance-grid">
+                  <article>
+                    <span className="grievance-number">01</span>
+                    <h4>Write to us first</h4>
+                    <p>[Grievance officer name, phone and email]</p>
+                    <a className="inline-link" href="#contact">Contact us</a>
+                  </article>
+                  <article>
+                    <span className="grievance-number">02</span>
+                    <h4>Complain on SCORES</h4>
+                    <p>If our reply does not settle it, take it to SEBI’s complaint portal.</p>
+                    <a className="inline-link" href="https://scores.sebi.gov.in/" rel="noreferrer" target="_blank">
+                      SEBI SCORES <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                  <article>
+                    <span className="grievance-number">03</span>
+                    <h4>Use Smart ODR</h4>
+                    <p>If it is still not settled, ask for online dispute resolution.</p>
+                    <a className="inline-link" href="https://smartodr.in/" rel="noreferrer" target="_blank">
+                      Smart ODR portal <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
